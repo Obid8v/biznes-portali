@@ -1,0 +1,82 @@
+/* 01 AJAX bo'limi va boshqaruvlar */
+.ajax-section {
+  padding-block: 32px;
+}
+
+.ajax-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.ajax-controls button {
+  width: auto;
+}
+
+.ajax-controls button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.jquery-help,
+.ajax-card {
+  padding: 20px;
+  border: 1px solid var(--chiziq);
+  border-radius: 12px;
+  background: var(--yuza);
+  color: var(--matn);
+}
+
+.jquery-help {
+  display: none;
+  margin-bottom: 16px;
+}
+
+/* 02 Dinamik materiallar */
+.ajax-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.ajax-card h3 {
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.ajax-card p {
+  overflow-wrap: anywhere;
+}
+
+.detail-toggle {
+  width: auto;
+  margin-top: 14px;
+}
+
+.ajax-detail {
+  display: none;
+  margin-top: 14px;
+}
+
+.ajax-section button:focus-visible {
+  outline: 3px solid var(--asosiy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .ajax-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tungi ko'rinishda Liquid Glass mosligi */
+body.night-mode .jquery-help,
+body.night-mode .ajax-card {
+  background: rgba(23, 39, 67, 0.42);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--matn);
+}
+

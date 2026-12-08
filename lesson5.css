@@ -1,0 +1,185 @@
+/* 01 Kartochkalar */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background-color: var(--yuza);
+  padding: 16px;
+  border: 1px solid var(--chiziq);
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 02 Sozlamalar paneli */
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--chiziq);
+  border-radius: 12px;
+  background-color: var(--yuza);
+}
+
+.panel h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.panel-amallar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.panel-qayd {
+  display: grid;
+  gap: 6px;
+  max-width: 480px;
+}
+
+.panel p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 03 Tugmalar va holatlar */
+#rejim-tugmasi {
+  width: auto;
+  padding: 10px 16px;
+}
+
+.kuzat-tugma {
+  width: auto;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: 1px solid var(--asosiy);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--asosiy);
+}
+
+.kuzat-tugma:hover {
+  background-color: var(--asosiy);
+  color: #fff;
+}
+
+.kuzat-tugma.is-saved {
+  color: #fff;
+  background-color: var(--asosiy);
+}
+
+.card.saved-card {
+  box-shadow: 0 0 0 3px var(--asosiy);
+}
+
+.kuzat-tugma:focus-visible,
+#rejim-tugmasi:focus-visible,
+#qayd:focus-visible {
+  outline: 3px solid var(--asosiy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+/* 04 Tungi ko'rinish */
+body.night-mode {
+  --fon: #101b30;
+  --karta: #172743;
+  --yuza: #172743;
+  --matn: #e7edff;
+  --chiziq: #4a6083;
+  --asosiy: #1d4ed8;
+
+  background:
+    radial-gradient(circle at 15% 20%, #1b3b5a 0, transparent 40%),
+    radial-gradient(circle at 85% 30%, #13294b 0, transparent 45%),
+    radial-gradient(circle at 50% 90%, #1f4068 0, transparent 40%),
+    var(--fon);
+  background-attachment: fixed;
+  color: var(--matn);
+}
+
+body.night-mode #intro,
+body.night-mode section,
+body.night-mode aside {
+  background: rgba(23, 39, 67, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.night-mode .card,
+body.night-mode .panel,
+body.night-mode header,
+body.night-mode nav {
+  background-color: #172743;
+  color: #e7edff;
+  border-color: #4a6083;
+}
+
+body.night-mode #qayd {
+  background-color: #101b30;
+  color: #e7edff;
+  border-color: #4a6083;
+}
+
+body.night-mode a {
+  color: #9bb9ff;
+}
+/* Tungi ko'rinish tugmasini header ning o'ng tomonida joylashtirish */
+.sayt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-chap {
+  min-width: 0;
+}
+
+#rejim-tugmasi {
+  width: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#rejim-tugmasi:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+body.night-mode #rejim-tugmasi {
+  background-color: #1e293b;
+  color: #e7edff;
+  border-color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .sayt-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

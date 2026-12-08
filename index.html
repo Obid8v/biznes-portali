@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iqtisodiyot va Biznes Portali</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="lesson5.css">
+  <script src="script.js" defer></script>
+ <link rel="stylesheet" href="lesson6.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="lesson6.js" defer></script>
+</head>
+<body>
+
+  <!-- Sayt Sarlavhasi va Menyu -->
+ <header class="sayt-header">
+  <div class="header-chap">
+    <h1>Iqtisodiyot va Biznes Tahlillari Portali</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="joriy">Bosh sahifa</a></li>
+        <li><a href="#intro">Kirish</a></li>
+        <li><a href="#sectors">Biznes Yo‘nalishlari</a></li>
+        <li><a href="#analytics">Iqtisodiy Ko‘rsatkichlar</a></li>
+        <li><a href="#contact">Aloqa</a></li>
+        <li><a href="register.html">Ro‘yxatdan o‘tish</a></li>
+        <li><a href="user.html">Foydalanuvchi</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <button id="rejim-tugmasi" type="button" aria-pressed="false">
+    Tungi ko‘rinish
+  </button>
+</header>
+
+  <!-- Asosiy Kontent -->
+  <main>
+
+    <!-- Kirish Bo'limi -->
+    <article id="intro">
+      <h2>Iqtisodiyot va Biznesga Kirish</h2>
+      <p>
+        Zamonaviy iqtisodiyot va biznes jarayonlari raqamlashtirish, <br> innovatsiyalar hamda bozordagi doimiy o‘zgarishlarga tayanadi. <br>
+        Bugungi kunda moliya, investitsiya va tadbirkorlik sohalarida muvaffaqiyatga erishish to‘g‘ri hamda aniq axborotga ega bo‘lishni talab etadi. <br> Ushbu axborot portali orqali siz jahon va mahalliy bozor tendensiyalari, <br> makroiqtisodiy ko‘rsatkichlar hamda zamonaviy biznes strategiyalari haqida <br> so‘nggi ma’lumotlarni doimiy ravishda kuzatib borishingiz mumkin.
+      </p>
+
+      <!-- Rasm Bo'limi -->
+      <figure>
+        <img src="images/business_analytics.jpg" alt="Iqtisodiy tahlil">
+        <figcaption>Biznes va moliyaviy tahlil jarayoni.</figcaption>
+      </figure>
+    </article>
+
+    <!-- Yo'nalishlar Bo'limi -->
+    <section id="sectors">
+      <h2>Asosiy Biznes Yo‘nalishlari</h2>
+
+      <aside class="lesson5-panel" aria-labelledby="sozlama-sarlavha">
+        <h3 id="sozlama-sarlavha">Kuzatuv va o‘qish sozlamalari</h3>
+        <div class="lesson5-actions">
+          
+          <p id="holat" role="status">Hali yo‘nalish kuzatuvga qo‘shilmagan.</p>
+        </div>
+        <div class="lesson5-note">
+          <label for="qayd">Qisqa qayd (80 belgigacha)</label>
+          <input id="qayd" type="text" maxlength="80" aria-describedby="belgi-hisobi" autocomplete="off">
+          <p class="meta" id="belgi-hisobi">0 / 80 belgi</p>
+        </div>
+        <p class="meta">Kuzatish va qayd serverga yuborilmaydi.</p>
+      </aside>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Raqamli Iqtisodiyot va Startaplar</h3>
+          <p>Fintex (FinTech), elektron tijorat (E-commerce) va sun’iy intellekt texnologiyalarining biznesga tatbiq etilishi zamonaviy bozorni tubdan o‘zgartirmoqda.</p>
+          <button class="kuzat-tugma" type="button" aria-pressed="false" aria-label="Raqamli iqtisodiyot yo‘nalishini kuzatuvga qo‘shish">Kuzatish</button>
+        </article>
+
+        <article class="card">
+          <h3>Investitsiya va Moliya</h3>
+          <p>Qimmatli qog‘ozlar bozori, aksiyalar, venchur fondlar va moliyaviy xatarlarni boshqarish biznesning barqaror o‘sishini ta’minlaydi.</p>
+          <button class="kuzat-tugma" type="button" aria-pressed="false" aria-label="Investitsiya va moliya yo‘nalishini kuzatuvga qo‘shish">Kuzatish</button>
+        </article>
+
+        <article class="card">
+          <h3>Kichik biznes va Tadbirkorlik</h3>
+          <p>Yangi biznesni boshlash, rejalashtirish va xarajatlarni hisoblash tadbirkorlik faoliyatining asosiy bosqichlaridir.</p>
+          <button class="kuzat-tugma" type="button" aria-pressed="false" aria-label="Kichik biznes yo‘nalishini kuzatuvga qo‘shish">Kuzatish</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Loyihalar va Tahlillar -->
+    <section id="analytics">
+      <h2>Tahliliy Xizmatlar va Loyihalar</h2>
+      <p>Portalda tadbirkorlar va talabalar uchun quyidagi yo‘nalishlarda <br> ma’lumotlar taqdim etiladi:</p>
+      <ul>
+        <li>Bozor kon’yunkturasi va talab-taklif tahlili</li>
+        <li>Moliyaviy rejalashtirish va biznes-reja tuzish</li>
+        <li>Xalqaro savdo va eksport-import ko‘rsatkichlari</li>
+      </ul>
+    </section>
+
+    <section class="ajax-section" id="ajax-materiallar" aria-labelledby="ajax-sarlavha" aria-busy="false">
+  <h2 id="ajax-sarlavha">Qo‘shimcha o‘quv materiallari</h2>
+  <p>Materiallarni JSON fayldan yuklang va batafsil izohni oching.</p>
+
+  <div class="ajax-controls">
+    <button id="yordam-tugmasi" type="button" aria-expanded="false" aria-controls="jquery-yordam">
+      Yuklash qanday ishlaydi?
+    </button>
+    <button id="material-yuklash" type="button">
+      Materiallarni yuklash
+    </button>
+  </div>
+
+  <div class="jquery-help" id="jquery-yordam">
+    <p>
+      Tugma brauzerdan data/materiallar.json manziliga GET so‘rovi yuboradi.
+      Javob shu bo‘limda ko‘rsatiladi. Sayt lokal server orqali ochilishi kerak.
+    </p>
+  </div>
+
+  <p id="ajax-holat" role="status">Materiallar hali yuklanmagan.</p>
+  <div class="ajax-list" id="ajax-royxat"></div>
+</section>
+
+    <!-- Yon Panel (Qo'shimcha Manbalar) -->
+    <aside>
+      <h2>Qo‘shimcha Iqtisodiy Manbalar</h2>
+      <ul>
+        <li><a href="#">Markaziy Bank hisobotlari va valyuta kurslari</a></li>
+        <li><a href="#">Biznes va investitsion maqolalar</a></li>
+        <li><a href="#">Moliyaviy savodxonlik bo‘yicha onlayn kurslar</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- Saytning Pastki Qismi (Footer) -->
+  <footer id="contact">
+    <p>Muallif: Obidov Islombek</p>
+    <p>Email: <a href="mailto:obidovislombek@gmail.com">obidovislombek@gmail.com</a></p>
+    <p>&copy; 2026 Iqtisodiyot va Biznes Portali</p>
+  </footer>
+</body>
+</html>

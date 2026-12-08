@@ -1,0 +1,12 @@
+[
+  {
+    "sarlavha": "jQuery orqali hodisaga ishlov berish",
+    "qisqa": "Tugma bosilganda qo‘shimcha izohni ochamiz.",
+    "batafsil": "on metodi hodisa ishlovchisini bog‘laydi. Ota elementga bog‘langan ishlov keyin qo‘shilgan tugmalar uchun ham ishlaydi."
+  },
+  {
+    "sarlavha": "AJAX bilan JSON yuklash",
+    "qisqa": "Ma’lumotni sahifani to‘liq yangilamasdan olamiz.",
+    "batafsil": "Brauzer GET so‘rovini yuboradi. Server JSON faylini qaytaradi. done javobni ko‘rsatadi, fail esa xatoni chiqaradi."
+  }
+]
