@@ -183,3 +183,44 @@ body.night-mode #rejim-tugmasi {
     align-items: flex-start;
   }
 }
+/* 04 Telefon va planshet uchun */
+nav ul {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+nav a {
+  white-space: nowrap;
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-qayd {
+    max-width: none;
+  }
+}
