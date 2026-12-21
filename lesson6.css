@@ -80,3 +80,41 @@ body.night-mode .ajax-card {
   color: var(--matn);
 }
 
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+
+.category-bar .category {
+  width: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+/* 28 Maqolalar sahifasi (A11) */
+.page-intro {
+  padding-top: 40px;
+}
+
+.page-intro h1 {
+  margin-bottom: 8px;
+}
+
+#maqolalar .button-soft {
+  margin-top: 24px;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.card,
+.card-grid,
+.sayt-header {
+  min-width: 0;
+  max-width: 100%;
+}
