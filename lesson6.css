@@ -118,3 +118,43 @@ body {
   min-width: 0;
   max-width: 100%;
 }
+
+/* CRUD sahifasi jadvali va forma tugmalari */
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  vertical-align: middle;
+}
+
+td form {
+  display: inline-block;
+  background: transparent;
+  padding: 0;
+  margin: 0 0 0 8px;
+  box-shadow: none;
+  border: none;
+  max-width: none;
+}
+
+td form button {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
