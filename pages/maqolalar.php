@@ -1,35 +1,54 @@
 <?php
-// Barcha maqolalar sahifasi (A11)
+declare(strict_types=1);
+
+// Barcha chop etilgan maqolalar sahifasi (MySQL bilan ulangan)
 require_once __DIR__ . '/../inc/sozlamalar.php';
-require_once __DIR__ . '/../inc/malumotlar.php';
-require_once __DIR__ . '/../inc/tayyorlash.php';
+require_once __DIR__ . '/../inc/baza.php';
 
 $asos = '../';
 $faol = 'maqolalar';
 
-// 01 Yangilari birinchi: sana bo'yicha saralash
-usort($maqolalar, fn($a, $b) => $b['sana'] <=> $a['sana']);
-
-// 02 Har bir kategoriyadagi maqolalar soni
-$soni = [];
-foreach ($kategoriyalar as $kalit => $nom) {
-    $mos = array_filter($maqolalar, fn($m) => in_array($kalit, $m['kategoriya'], true));
-    $soni[$kalit] = count($mos);
+// Xavfsiz chiqarish uchun yordamchi funksiya
+function e(string $matn): string
+{
+    return htmlspecialchars($matn, ENT_QUOTES, 'UTF-8');
 }
 
-// 03 Teglar: takrorlanmaydigan, alifbo tartibida
-$teglar = array_unique(array_column($maqolalar, 'teg'));
-sort($teglar);
+// MySQL dan faqat 'chop_etilgan' maqolalarni olish
+$pdo = bazaUlanish();
+$stmt = $pdo->prepare("
+    SELECT id, sarlavha, matn, kategoriya, muallif, holat, yaratilgan_vaqt
+    FROM biznes_yangiliklari
+    WHERE holat = :holat
+    ORDER BY yaratilgan_vaqt     DESC, id DESC
+");
+$stmt->execute(['holat' => 'chop_etilgan']);
+$maqolalar = $stmt->fetchAll();
 
-// 04 Eng yuqori baholangan 3 ta maqola
-$reytingBoyicha = $maqolalar;
-usort($reytingBoyicha, fn($a, $b) => $b['reyting'] <=> $a['reyting']);
-$eng = array_slice($reytingBoyicha, 0, 3);
+// Kategoriyalarni bazadan olingan maqolalar asosida sanash
+$kategoriyalar = [];
+$soni = [];
+foreach ($maqolalar as $m) {
+    $kat = trim((string) ($m['kategoriya'] ?? 'Umumiy'));
+    if ($kat === '') {
+        $kat = 'Umumiy';
+    }
+    $kategoriyalar[$kat] = $kat;
+    $soni[$kat] = ($soni[$kat] ?? 0) + 1;
+}
+ksort($kategoriyalar);
 
-// 05 Mualliflar: kim nechta maqola yozgan
-$mualliflar = array_count_values(array_column($maqolalar, 'muallif'));
+// Mualliflar statistikasi
+$mualliflar = [];
+foreach ($maqolalar as $m) {
+    $ism = trim((string) ($m['muallif'] ?? 'Noma\'lum'));
+    if ($ism === '') {
+        $ism = 'Noma\'lum';
+    }
+    $mualliflar[$ism] = ($mualliflar[$ism] ?? 0) + 1;
+}
 arsort($mualliflar);
-$faolMuallif = array_key_first($mualliflar);
+$faolMuallif = $mualliflar ? array_key_first($mualliflar) : '—';
 ?>
 <!DOCTYPE html>
 <html lang="uz">
@@ -52,6 +71,7 @@ $faolMuallif = array_key_first($mualliflar);
         <ul>
           <li><a href="../index.php">Bosh sahifa</a></li>
           <li><a href="maqolalar.php" class="joriy">Maqolalar</a></li>
+          <li><a href="yangiliklar_boshqaruv.php">Boshqaruv</a></li>
           <li><a href="../register.html">Ro‘yxatdan o‘tish</a></li>
           <li><a href="../user.html">Foydalanuvchi</a></li>
         </ul>
@@ -63,7 +83,7 @@ $faolMuallif = array_key_first($mualliflar);
   <main id="asosiy">
     <section class="page-intro" aria-labelledby="sahifa-title">
       <h2 id="sahifa-title">Barcha maqolalar</h2>
-      <p>Jami <?= count($maqolalar) ?> ta maqola · teglar: <?= implode(', ', $teglar) ?>.</p>
+      <p>Jami <?= count($maqolalar) ?> ta chop etilgan maqola (MySQL bazasidan).</p>
     </section>
 
     <div class="category-bar">
@@ -71,38 +91,51 @@ $faolMuallif = array_key_first($mualliflar);
         Barchasi (<?= count($maqolalar) ?>)
       </button>
       <?php foreach ($kategoriyalar as $kalit => $nom): ?>
-        <button type="button" class="category" data-kategoriya="<?= $kalit ?>" aria-pressed="false">
-          <?= $nom ?> (<?= $soni[$kalit] ?>)
+        <button type="button" class="category" data-kategoriya="<?= e($kalit) ?>" aria-pressed="false">
+          <?= e($nom) ?> (<?= $soni[$kalit] ?>)
         </button>
       <?php endforeach; ?>
     </div>
 
     <section id="maqolalar" aria-labelledby="maq-title">
       <h2 id="maq-title">Ro‘yxat</h2>
-      <div class="card-grid">
-        <?php foreach ($maqolalar as $m): ?>
-          <?php include __DIR__ . '/../inc/kartochka.php'; ?>
-        <?php endforeach; ?>
-      </div>
-    </section>
-
-    <section aria-labelledby="reyting-title">
-      <h2 id="reyting-title">Eng yuqori baholangan</h2>
-      <ol>
-        <?php foreach ($eng as $m): ?>
-          <li><?= $m['sarlavha'] ?> — <?= number_format((float) $m['reyting'], 1, ',', '') ?></li>
-        <?php endforeach; ?>
-      </ol>
+      <?php if (empty($maqolalar)): ?>
+        <p>Hozircha chop etilgan maqolalar yo‘q.</p>
+      <?php else: ?>
+        <div class="card-grid">
+          <?php foreach ($maqolalar as $m): ?>
+            <?php
+              $sana = isset($m['yaratilgan_sana']) ? date('d.m.Y', strtotime((string) $m['yaratilgan_sana'])) : '';
+              $qisqaMatn = mb_strimwidth((string) ($m['matn'] ?? ''), 0, 160, '...', 'UTF-8');
+            ?>
+            <article class="card" data-kategoriya="<?= e((string) ($m['kategoriya'] ?? 'Umumiy')) ?>">
+              <div class="card-body">
+                <p class="card-meta">
+                  <span><?= e((string) ($m['kategoriya'] ?? 'Umumiy')) ?></span>
+                  <?php if ($sana): ?> · <span><?= e($sana) ?></span><?php endif; ?>
+                </p>
+                <h3><?= e((string) ($m['sarlavha'] ?? '')) ?></h3>
+                <p><?= e($qisqaMatn) ?></p>
+                <p class="card-author">Muallif: <strong><?= e((string) ($m['muallif'] ?? 'Noma\'lum')) ?></strong></p>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
     </section>
 
     <section aria-labelledby="muallif-title">
       <h2 id="muallif-title">Mualliflar</h2>
-      <ul>
-        <?php foreach ($mualliflar as $ism => $son): ?>
-          <li><?= $ism ?>: <?= $son ?> ta maqola</li>
-        <?php endforeach; ?>
-      </ul>
-      <p>Eng faol: <?= $faolMuallif ?></p>
+      <?php if (empty($mualliflar)): ?>
+        <p>Ma’lumot yo‘q.</p>
+      <?php else: ?>
+        <ul>
+          <?php foreach ($mualliflar as $ism => $son): ?>
+            <li><?= e($ism) ?>: <?= $son ?> ta maqola</li>
+          <?php endforeach; ?>
+        </ul>
+        <p>Eng faol: <strong><?= e($faolMuallif) ?></strong></p>
+      <?php endif; ?>
     </section>
   </main>
 
