@@ -9,22 +9,39 @@ if (adminKirganmi()) {
 }
 
 $xato = '';
+$qolganSekund = loginBloklanganmi();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!csrfTekshir($_POST['csrf_token'] ?? null)) {
+    if ($qolganSekund > 0) {
+        http_response_code(429);
+        $daqiqa = (int) ceil($qolganSekund / 60);
+        $xato = "Kirishga urinishlar vaqtincha cheklandi. {$daqiqa} daqiqa ({$qolganSekund} soniya) kutib, qayta urinib ko‘ring.";
+    } elseif (!csrfTekshir($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
         $xato = 'Xavfsizlik tokeni (CSRF) noto‘g‘ri. Sahifani yangilab qayta urinib ko‘ring.';
     } else {
         $login = trim((string) ($_POST['login'] ?? ''));
         $parol = (string) ($_POST['parol'] ?? '');
 
         if (adminTekshir($login, $parol)) {
+            loginXatolarniTozala();
             session_regenerate_id(true);
             $_SESSION['admin_kirgan'] = true;
             $_SESSION['admin_login'] = $login;
             header('Location: yangiliklar_boshqaruv.php');
             exit;
         }
-        $xato = 'Login yoki parol noto‘g‘ri.';
+
+        loginXatoQaydEt();
+        $qolganSekund = loginBloklanganmi();
+        if ($qolganSekund > 0) {
+            http_response_code(429);
+            $daqiqa = (int) ceil($qolganSekund / 60);
+            $xato = "Ko‘p marta noto‘g‘ri urinish bo‘ldi. Kirish {$daqiqa} daqiqaga bloklandi.";
+        } else {
+            http_response_code(401);
+            $xato = 'Login yoki parol noto‘g‘ri.';
+        }
     }
 }
 ?>
@@ -34,9 +51,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin kirish — Iqtisodiyot va Biznes Portali</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
   <link rel="stylesheet" href="../main.css">
   <link rel="stylesheet" href="../lesson5.css">
   <link rel="stylesheet" href="../lesson6.css">
+  <script src="../script.js" defer></script>
 </head>
 <body>
   <header class="sayt-header">
@@ -46,9 +65,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <ul>
           <li><a href="../index.php">Bosh sahifa</a></li>
           <li><a href="maqolalar.php">Maqolalar</a></li>
+          <li><a href="yangiliklar_boshqaruv.php">Boshqaruv</a></li>
         </ul>
       </nav>
     </div>
+    <button id="rejim-tugmasi" type="button" aria-pressed="false">Tungi ko‘rinish</button>
   </header>
 
   <main id="asosiy">
@@ -63,15 +84,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
         <p>
           <label for="login">Login</label><br>
-          <input id="login" name="login" type="text" required autocomplete="username">
+          <input id="login" name="login" type="text" required autocomplete="username" <?= $qolganSekund > 0 ? 'disabled' : '' ?>>
         </p>
         <p>
           <label for="parol">Parol</label><br>
-          <input id="parol" name="parol" type="password" required autocomplete="current-password">
+          <input id="parol" name="parol" type="password" required autocomplete="current-password" <?= $qolganSekund > 0 ? 'disabled' : '' ?>>
         </p>
-        <button type="submit">Kirish</button>
+        <button type="submit" <?= $qolganSekund > 0 ? 'disabled' : '' ?>>Kirish</button>
       </form>
-      <p><small>Demo kirish: <strong>admin</strong> / <strong>admin123</strong></small></p>
+      <p><small>Kirish ma’lumotlari muhit o‘zgaruvchisi yoki konfiguratsiya orqali tekshiriladi.</small></p>
     </section>
   </main>
 
